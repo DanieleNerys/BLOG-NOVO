@@ -1,6 +1,6 @@
+{# blog\templates\contacts.html #}
+
 {% extends '_base.html' %}
-
-
 
 {% block content %}
 
@@ -8,51 +8,73 @@
 
     <h2>Faça Contato</h2>
 
-    <p>Preencha os campos abaixo para entrar em contato com a equipe do Blog.</p>
+    <div class="container-form">
 
-    <p class="fs-6 text-danger text-center"><em>Todos os campos obrigatórios.</em></p>
+        <p>Preencha os campos abaixo para entrar em contato com a equipe do Blog.</p>
 
-    <form class="was-validated">
+        <p class="fs-6 text-danger text-center"><em>Todos os campos obrigatórios.</em></p>
 
-        <p>
+        <form method="post" class="was-validated">
 
-            <label for="name" class="form-label">Nome:</label>
+            {% csrf_token %}
 
-            <input type="text" name="name" id="name" required minlength="2" class="form-control">
+            <div class="my-3">
 
-        </p>
+                <label for="{{ form.name.id_for_label }}" class="form-label">Nome:</label>
 
-        <p>
+                {{ form.name }}
 
-            <label for="email" class="form-label">Email:</label>
+                {% for error in form.name.errors %}
 
-            <input type="email" name="email" id="email" required class="form-control">
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
-        </p>
+            </div>
 
-        <p>
+            <div class="my-3">
 
-            <label for="subject" class="form-label">Assunto:</label>
+                <label for="{{ form.email.id_for_label }}" class="form-label">E-mail:</label>
 
-            <input type="text" name="subject" id="subject" required minlength="3" class="form-control">
+                {{ form.email }}
 
-        </p>
+                {% for error in form.email.errors %}
 
-        <p>
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
-            <label for="message" class="form-label">Mensagem:</label>
+            </div>
 
-            <textarea name="message" id="message" rows="4" required minlength="4" class="form-control"></textarea>
+            <div class="my-3">
 
-        </p>
+                <label for="{{ form.subject.id_for_label }}" class="form-label">Assunto:</label>
 
-        <p>
+                {{ form.subject }}
 
-            <button class="btn btn-primary">Enviar</button>
+                {% for error in form.subject.errors %}
 
-        </p>
+                <div class="text-danger">{{ error }}</div>{% endfor %}
 
-    </form>
+            </div>
+
+            <div class="my-3">
+
+                <label for="{{ form.message.id_for_label }}" class="form-label">Mensagem:</label>
+
+                {{ form.message }}
+
+                {% for error in form.message.errors %}
+
+                <div class="text-danger">{{ error }}</div>{% endfor %}
+
+            </div>
+
+            <div class="my-3">
+
+                <button type="submit" class="btn btn-primary">Enviar</button>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </section>
 
@@ -60,13 +82,17 @@
 
 
 
+{# Esse trecho será substituído no template base! #}
+
 {% block aside %}
 
 <aside>
 
     <h3>Mais Contatos</h3>
 
-    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet reprehenderit.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cum consequuntur, eaque, ab dolorum odio amet
+
+        reprehenderit.</p>
 
 </aside>
 

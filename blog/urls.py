@@ -23,6 +23,8 @@ urlpatterns = [
 
     path('login/', views.login_view, name='login'),
 
+    path('register/', views.register, name='register'),
+
     path('profile/', views.profile, name='profile'),
 
     path('profile/edit/', views.edit_profile, name='edit_profile'),
@@ -39,5 +41,6 @@ urlpatterns = [
         name='password_change'
 
     ),
+    path('search/', views.search, name='search'),                      # Página de pesquisa
 
 ]
